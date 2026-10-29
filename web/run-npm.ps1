@@ -1,0 +1,1 @@
+$env:WORK_DIR = 'C:\Users\johan\Documents\road-to-1k-per-month\clientflow-platform\web' & node -e "const {execSync} = require('child_process'); execSync('npx --yes next lint', { cwd: process.env.WORK_DIR, stdio: 'inherit' }); process.exit(0)"

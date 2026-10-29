@@ -1,0 +1,25 @@
+{
+  "compilerOptions": {
+    "composite": false,
+    "target": "ESNext",
+    "lib": ["dom", "dom.iterable", "esnext"],
+    "module": "ES2022",
+    "allowJs": true,
+    "skipLibCheck": true,
+    "strict": true,
+    "esModuleInterop": true,
+    "moduleResolution": "bundler",
+    "jsx": "react-jsx"
+  },
+
+  "include": [
+    "./lib/**/*.ts",
+    "./lib/**/*.tsx",
+    "./app/**/*.ts",
+    "./app/**/*.tsx",
+    "**/*.config.ts",
+    "**/types.ts",
+    "./paths.d.ts",
+    "!./**/*.js"
+  ]
+}

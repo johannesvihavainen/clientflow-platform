@@ -1,0 +1,162 @@
+declare module "@/lib/types" {
+  export type InquiryStatus = 'New' | 'Contacted' | 'Quoted' | 'Won' | 'Lost';
+  export interface Inquiry {
+    id: string;
+    name: string;
+    email: string;
+    phone: string;
+    vehicleMake: string;
+    vehicleModel: string;
+    requestedService: string;
+    additionalInfo?: string;
+    status: InquiryStatus;
+    createdAt: Date;
+  }
+  export interface CreateInquiryData {
+    name: string;
+    email: string;
+    phone: string;
+    vehicleMake: string;
+    vehicleModel: string;
+    requestedService: string;
+    additionalInfo?: string;
+  }
+  export const STATUS_FILTERS = {
+    All: 'All',
+    New: 'New',
+    Contacted: 'Contacted',
+    Quoted: 'Quoted',
+    Won: 'Won',
+    Lost: 'Lost',
+  } as const;
+  export function getFilterLabel(filter: string): InquiryStatus | 'All';
+}
+
+declare module "@/lib/config" {
+  export const BUSINESS_INFO: {
+    companyName: string;
+    slogan: string;
+    phone: string;
+    email: string;
+    address?: {
+      street: string;
+      city: string;
+      zipCode: string;
+      country: string;
+    };
+    social: {
+      instagram: string;
+      facebook: string;
+    };
+  };
+  export const SERVICES = Array<{
+    id: string;
+    name: string;
+    description: string;
+    price: number;
+  }>;
+  export const SERVICE_OPTIONS: string[];
+  export const PRICE_DISPLAYS: Record<string, { label: string; price: number }>;
+  export const STATUS_COLORS: Record<string, { bg: string; text: string; border: string }>;
+  export const FAQS: Array<{
+    question: string;
+    answer: string;
+  }>;
+}
+
+declare module "@/components/common" {
+  export * from './components/*';
+}
+
+declare module "@/app/common/components" {
+  export * from './components/*';
+}
+
+// Explicit declarations for common React components
+declare module "@/components/common/FeatureCard" {
+  interface FeatureCardProps {
+    id: string;
+    name: string;
+    description: string;
+    price: number;
+  }
+  export default function FeatureCard({ name, description, price }: FeatureCardProps);
+}
+
+declare module "@/app/home-page/components/FeatureCard" {
+  interface FeatureCardProps {
+    id?: string;
+    name: string;
+    description: string;
+    price: number;
+  }
+  export default function FeatureCard({ name, description, price }: FeatureCardProps);
+}
+
+declare module "@/app/home-page/components/InquiryFormModal" {
+  interface InquiryFormModalProps {
+    isOpen: boolean;
+    onClose: () => void;
+    onSuccess: () => void;
+  }
+  export default function InquiryFormModal({ isOpen, onClose, onSuccess }: InquiryFormModalProps);
+}
+
+declare module "@/app/home-page/components/StatCard" {
+  interface StatCardProps {
+    icon: string;
+    title: string;
+    value: string;
+  }
+  export default function StatCard({ icon, title, value }: StatCardProps);
+}
+
+declare module "@/app/common/components/InquiryTable" {
+  import type { InquiryStatus } from '@/lib/types';
+  interface InquiryTableProps {
+    inquiries: (typeof Inquiries)[];
+    filter?: InquiryStatus | (() => InquiryStatus);
+    onFilterChange?: (filter: any, status?: any, data?: any[]) => void;
+    onViewAllClick?: () => void;
+    getFormattedDate?: (date: Date) => string;
+  }
+  export default function InquiryTable({ inquiries, filter, onViewAllClick, onFilterChange, getFormattedDate }: InquiryTableProps);
+}
+
+// ForwardRefExoticComponent for JSX declarations
+declare module "@/app/common/components" {
+  interface Component<Props> {
+    new (props: Props): React.ForwardRefExoticComponent<Props & React.RefAttributes<any>>;
+  }
+  const FeatureCard: Component<{ name: string; description: string; price: number }>;
+  const InquiryFormModal: Component<InquiryFormModalProps>;
+  const InquiryTable: Component<InquiryTableProps>;
+}
+
+// TypeScript declarations for next/link
+declare module 'next/link' {
+  export type LinkComponent = React.ForwardRefExoticComponent<React.DetailedHTMLProps<React.AnchorHTMLAttributes<HTMLAnchorElement>, HTMLAnchorElement> & { href: string; prefetch?: 'intent' | 'reload' | 'metadata' | false };
+}
+
+// TypeScript declarations for next/link Link component
+declare module 'next/link' {
+  export const Link: React.ForwardRefExoticComponent<React.DetailedHTMLProps<React.AnchorHTMLAttributes<HTMLAnchorElement>, HTMLAnchorElement> & { href: string; prefetch?: 'intent' | 'reload' | 'metadata' | false };
+}
+
+// Types for inquiries data structure
+declare const Inquiries: Array<{
+  id: string;
+  name: string;
+  email: string;
+  phone: string;
+  vehicleMake: string;
+  vehicleModel: string;
+  requestedService: string;
+  status: 'New' | 'Contacted' | 'Quoted' | 'Won' | 'Lost';
+  createdAt: Date;
+}>;
+
+// Types for setInquiries function
+interface SetInquiriesState { inquiries: Inquiries };
+type SetInquiries = (inquiries: Inquiries) => void;
+declare const setInquiries: SetInquiries;
