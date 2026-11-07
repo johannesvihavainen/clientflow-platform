@@ -1,17 +1,17 @@
-/** Fictional business configuration for the local ClientFlow sales demonstration. */
+/** Kokonaan kuvitteellinen yritys ClientFlow'n suomenkieliseen esittelyyn. */
 export const BUSINESS_INFO = {
-  name: 'Nordic Auto Detail',
-  tagline: 'Premium care at your door',
-  phone: '(555) 123-4567',
-  email: 'hello@example.com',
-  address: { street: '123 Demo Street', city: 'Seattle', zipCode: '98101', country: 'United States' },
+  name: 'Pohjolan Autopesu',
+  tagline: 'Autosi ansaitsee parasta huolenpitoa',
+  phone: '040 000 0000',
+  email: 'asiakaspalvelu@example.com',
+  address: { street: 'Esimerkkikatu 12', city: 'Lahti', zipCode: '15110', country: 'Suomi' },
   social: { facebook: '', instagram: '' },
 } as const;
 
 export const SERVICES = [
-  { id: 'exterior', name: 'Exterior Detailing', description: 'A meticulous exterior wash, wheels and protective finish.', price: 95 },
-  { id: 'interior', name: 'Interior Detailing', description: 'Deep cleaning for seats, dashboard, carpets and surfaces.', price: 145 },
-  { id: 'full', name: 'Full Detail', description: 'Complete inside-and-out care for your vehicle.', price: 225 },
+  { id: 'exterior', name: 'Ulkopesu ja viimeistely', description: 'Huolellinen käsinpesu, vanteiden puhdistus ja suojaava viimeistely.', price: 95 },
+  { id: 'interior', name: 'Sisäpuhdistus', description: 'Penkkien, mattojen, kojelaudan ja sisäpintojen perusteellinen puhdistus.', price: 145 },
+  { id: 'full', name: 'Täyspuhdistus', description: 'Auton sisä- ja ulkopintojen kattava puhdistus samassa paketissa.', price: 225 },
 ] as const;
 
-export const SERVICE_OPTIONS = SERVICES.map((service) => service.name);
+export const SERVICE_OPTIONS: string[] = SERVICES.map((service) => service.name);

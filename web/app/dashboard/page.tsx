@@ -2,6 +2,7 @@
 
 import { useState, useMemo } from 'react';
 import Link from 'next/link';
+import { useSearchParams } from 'next/navigation';
 import type { FilterType, InquiryStatus } from '@/lib/types';
 import { INQUIRY_STATUSES } from '@/lib/types';
 import { BUSINESS_INFO } from '@/lib/config';
@@ -10,6 +11,14 @@ import { useInquiries } from '@/lib/use-inquiries';
 import InquiryTable from './components/InquiryTable';
 
 export default function Dashboard() {
+  if (!process.env.CLIENTFLOW_OWNER_UID) {
+    return (
+      <div className="min-h-screen bg-zinc-950 text-white flex items-center justify-center">
+        <p className="text-xl">Please set the CLIENTFLOW_OWNER_UID environment variable.</p>
+      </div>
+    );
+  }
+
   const inquiries = useInquiries();
   const [error, setError] = useState('');
   const [filter, setFilter] = useState<FilterType>('All');

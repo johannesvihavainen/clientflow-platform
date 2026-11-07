@@ -1,8 +1,15 @@
-/** ClientFlow demo data contract. No real customer data should be used in this MVP. */
+/** Tietokannan tilakoodit säilyvät englanniksi yhteensopivuuden vuoksi. */
 export const INQUIRY_STATUSES = ['New', 'Contacted', 'Quoted', 'Won', 'Lost'] as const;
-
 export type InquiryStatus = (typeof INQUIRY_STATUSES)[number];
 export type FilterType = InquiryStatus | 'All';
+
+export const STATUS_LABELS: Record<InquiryStatus, string> = {
+  New: 'Uusi',
+  Contacted: 'Otettu yhteyttä',
+  Quoted: 'Tarjous lähetetty',
+  Won: 'Voitettu',
+  Lost: 'Hävitty',
+};
 
 export interface CreateInquiryData {
   name: string;
@@ -17,13 +24,13 @@ export interface CreateInquiryData {
 export interface Inquiry extends CreateInquiryData {
   id: string;
   status: InquiryStatus;
-  createdAt: string; // Stored as ISO-8601 string, not a Date object.
+  createdAt: string;
 }
 
 export function isInquiryStatus(value: unknown): value is InquiryStatus {
-  return typeof value === 'string' && INQUIRY_STATUSES.some((status) => status === value);
+  return typeof value === 'string' && INQUIRY_STATUSES.some((s) => s === value);
 }
 
 export function getFilterLabel(value: FilterType): string {
-  return value === 'All' ? 'All Statuses' : value;
+  return value === 'All' ? 'Kaikki tilat' : STATUS_LABELS[value];
 }
